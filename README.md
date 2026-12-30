@@ -1,5 +1,7 @@
 # visit-api: How many people visit your site
 
+**[Example](https://sornisith.github.io/example/visit-api)**
+
 Counts visitors and opened pages for each day. No cookies and no saved internet addresses: a visitor is a hash that is new every day. Robots do not count.
 
 ## Configuration
