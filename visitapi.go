@@ -100,6 +100,9 @@ func (m *Module) Init() error {
 // count [Private]: counts a page after it is made; an error never stops the page.
 func (m *Module) count(c *gin.Context) {
 	c.Next()
+	if c.GetHeader("X-Preload") != "" || strings.HasPrefix(c.GetHeader("Sec-Purpose"), "prefetch") { // loaded early, nobody looks at it yet
+		return
+	}
 	if c.Request.Method != http.MethodGet || c.Writer.Status() != http.StatusOK || !strings.HasPrefix(c.Writer.Header().Get("Content-Type"), "text/html") || robots.MatchString(c.Request.UserAgent()) {
 		return
 	}
